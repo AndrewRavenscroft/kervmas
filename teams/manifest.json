@@ -5,9 +5,9 @@
   "id": "{{APP_ID}}",
   "developer": {
     "name": "Kerv",
-    "websiteUrl": "https://{{HOSTNAME}}",
-    "privacyUrl": "https://{{HOSTNAME}}/privacy.html",
-    "termsOfUseUrl": "https://{{HOSTNAME}}/terms.html"
+    "websiteUrl": "{{APP_URL}}",
+    "privacyUrl": "{{APP_URL}}privacy.html",
+    "termsOfUseUrl": "{{APP_URL}}terms.html"
   },
   "name": { "short": "Kervmas", "full": "Kervmas - 25 Days of Christmas Magic" },
   "description": {
@@ -17,11 +17,10 @@
   "icons": { "outline": "outline.png", "color": "color.png" },
   "accentColor": "#99112B",
   "staticTabs": [
-    { "entityId": "kervmas-home", "name": "Kervmas", "contentUrl": "https://{{HOSTNAME}}/", "websiteUrl": "https://{{HOSTNAME}}/", "scopes": ["personal"] }
+    { "entityId": "kervmas-home", "name": "Kervmas", "contentUrl": "{{APP_URL}}", "websiteUrl": "{{APP_URL}}", "scopes": ["personal"] }
   ],
   "configurableTabs": [
-    { "configurationUrl": "https://{{HOSTNAME}}/configure.html", "canUpdateConfiguration": false, "scopes": ["team", "groupChat"] }
+    { "configurationUrl": "{{APP_URL}}configure.html", "canUpdateConfiguration": false, "scopes": ["team", "groupChat"] }
   ],
-  "permissions": ["identity"],
   "validDomains": ["{{HOSTNAME}}"]
 }

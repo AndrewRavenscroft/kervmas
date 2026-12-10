@@ -57,11 +57,17 @@ Keyboard-operable doors and games, labelled dialogs with Esc and focus trap, vis
 
 `src/lib/teams.ts` initialises the Teams JS SDK only when hosted inside Teams (the site works fine without it) and follows Teams light/dark/high-contrast themes.
 
-1. Create a new app GUID and decide the final hostname.
-2. `$env:APP_ID='<guid>'; $env:APP_HOST='<host>'; npm run teams:package` → `teams/kervmas-teams-app.zip`.
+1. Create a new app GUID and decide the final HTTPS URL.
+2. `$env:APP_ID='<guid>'; $env:APP_URL='https://example.com/path/'; npm run teams:package` → `teams/kervmas-teams-app.zip`. Include the path when hosting below the domain root.
 3. Sideload via Teams → Apps → Manage your apps → Upload a custom app, or submit to your tenant's admin centre for internal distribution.
 
 The manifest (`teams/manifest.json`) defines a personal tab and a channel/group-chat configurable tab (`public/configure.html`). The icons in `public/icons` are generated placeholders (`npm run icons`) – **replace them with approved Kerv assets**. `public/privacy.html` and `terms.html` are placeholders for approved text.
+
+## GitHub Pages
+
+The public site is hosted using GitHub Pages. `.github/workflows/github-pages.yml` builds and deploys only when manually started from the Actions tab. It uses the repository name as the Vite base path; for a local production-style build use `npm run build -- --base=/kervmas/`.
+
+The Azure Static Web Apps configuration below does not apply on GitHub Pages, which does not use `staticwebapp.config.json`. Verify its response headers and Teams embedding separately before distribution.
 
 ## Azure Static Web Apps (not deployed)
 
@@ -72,5 +78,5 @@ When approved: create the Static Web App (Free/Standard), add its deployment tok
 
 ## Known gaps
 
-- Kerv brand assets were not available; none were invented.
+- The Teams package icons and privacy and terms pages still need approval.
 - Not tested inside a real Teams client.
