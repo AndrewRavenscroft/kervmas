@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronLeft, ChevronRight, Check, Play, Pause } from 'lucide-react'
 import { Burst } from '../components/Burst'
+import { startFestiveAudio, type MelodyId } from '../lib/festiveAudio'
 import type { Country, Fact, Gift, Hotspot, Joke, TimelineEvent, Track } from './types'
 
 export function Cracker({ jokes }: { jokes: Joke[] }) {
@@ -236,8 +237,67 @@ export function World({ countries }: { countries: Country[] }) {
 export function Music({ tracks }: { tracks: Track[] }) {
   const reduce = useReducedMotion()
   const [i, setI] = useState(0)
-  const [playing, setPlaying] = useState(true)
+  const [playing, setPlaying] = useState(false)
+  const [error, setError] = useState('')
+  const audio = useRef<{ context: AudioContext; stop?: () => void } | null>(null)
   const t = tracks[i]
+
+  const stop = () => {
+    const current = audio.current
+    audio.current = null
+    current?.stop?.()
+    if (current) void current.context.close().catch((err: unknown) => console.error('Unable to close audio:', err))
+  }
+
+  useEffect(() => () => stop(), [])
+
+  const play = async (melody: MelodyId) => {
+    setError('')
+    if (!window.AudioContext) {
+      setError('Audio is not supported in this browser.')
+      return
+    }
+    let current: { context: AudioContext; stop?: () => void } | undefined
+    try {
+      current = { context: new AudioContext() }
+      audio.current = current
+      await current.context.resume()
+      if (audio.current !== current) return
+      const active = current
+      current.stop = startFestiveAudio(current.context, melody, () => {
+        if (audio.current !== active) return
+        stop()
+        setPlaying(false)
+      })
+      setPlaying(true)
+    } catch (err) {
+      if (current && audio.current !== current) return
+      console.error('Unable to play festive music:', err)
+      stop()
+      setPlaying(false)
+      setError('Could not play audio. Check your sound settings and try again.')
+    }
+  }
+
+  const toggle = () => {
+    if (audio.current) {
+      stop()
+      setPlaying(false)
+    } else if (t.melody) {
+      void play(t.melody)
+    }
+  }
+
+  const selectTrack = (index: number) => {
+    if (index === i) return
+    const wasPlaying = !!audio.current
+    stop()
+    setPlaying(false)
+    setError('')
+    setI(index)
+    if (wasPlaying && tracks[index].melody) void play(tracks[index].melody)
+  }
+
   return (
     <div className="grid items-center gap-5 sm:grid-cols-2">
       <div className="relative mx-auto h-56 w-56">
@@ -252,20 +312,40 @@ export function Music({ tracks }: { tracks: Track[] }) {
             {t.year}
           </div>
         </motion.div>
-        <div className="absolute -right-4 top-2 h-1.5 w-28 origin-right rotate-[35deg] rounded bg-gray-300" aria-hidden />
+        <motion.button
+          type="button"
+          className="absolute -right-4 -top-3 z-10 h-12 w-32 origin-right cursor-grab touch-none rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 active:cursor-grabbing"
+          animate={{ rotate: playing ? -10 : 35 }}
+          transition={{ duration: reduce ? 0 : 0.35 }}
+          drag={t.melody ? 'x' : false}
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.15}
+          dragSnapToOrigin
+          onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 10) toggle() }}
+          onClick={toggle}
+          disabled={!t.melody}
+          aria-label={!t.melody ? `No music available for ${t.title}` : playing ? 'Lift the needle and stop music' : 'Place the needle and play music'}
+          aria-pressed={playing}
+        >
+          <span className="absolute left-2 right-2 top-1/2 h-1.5 -translate-y-1/2 rounded bg-gray-300 shadow" />
+          <span className="absolute left-1 top-1/2 h-4 w-4 -translate-y-1/2 rounded bg-gray-200 shadow" />
+          <span className="absolute right-0 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full bg-gray-400 shadow" />
+        </motion.button>
       </div>
       <div>
         <h3 className="font-display text-xl">{t.title}</h3>
         <p className="mt-1" role="status">{t.text}</p>
-        <button className="btn-ghost mt-3" onClick={() => setPlaying(!playing)} aria-pressed={playing}>
-          {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />} {playing ? 'Pause spin' : 'Spin'}
+        <p className="mt-3 text-sm">{t.melody ? 'Move or tap the needle to hear our instrumental version of this song.' : 'No instrumental is available for this record yet. Choose Silent Night or Jingle Bells to listen.'}</p>
+        <button className="btn-ghost mt-3" onClick={toggle} disabled={!t.melody} aria-pressed={playing}>
+          {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />} {playing ? 'Stop music' : 'Play music'}
         </button>
+        {error && <p className="mt-2 text-sm" role="alert">{error}</p>}
       </div>
       <ul className="col-span-full flex flex-wrap justify-center gap-2" aria-label="Records">
         {tracks.map((k, idx) => (
           <li key={k.title}>
-            <button onClick={() => setI(idx)} aria-pressed={i === idx} className={`rounded-lg border px-3 py-2 text-sm ${i === idx ? 'border-amber-300 bg-white/20' : 'border-white/20 bg-white/5'}`}>
-              💿 {k.title}
+            <button onClick={() => selectTrack(idx)} aria-pressed={i === idx} className={`rounded-lg border px-3 py-2 text-sm ${i === idx ? 'border-amber-300 bg-white/20' : 'border-white/20 bg-white/5'}`}>
+              💿 {k.title}{k.melody ? ' ♪' : ''}
             </button>
           </li>
         ))}

@@ -1,3 +1,5 @@
+import type { MelodyId } from '../lib/festiveAudio'
+
 export interface Source {
   label: string
   url: string
@@ -46,6 +48,7 @@ export interface Track {
   year: string
   colour: string
   text: string
+  melody?: MelodyId
 }
 
 export interface Riddle {

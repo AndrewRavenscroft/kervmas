@@ -77,6 +77,8 @@ Entries marked "original" contain no factual claims (games, jokes).
 - [Wikipedia: Do They Know It%27s Christmas%3F](https://en.wikipedia.org/wiki/Do_They_Know_It%27s_Christmas%3F)
 - [Wikipedia: All I Want for Christmas Is You](https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You)
 - [Wikipedia: The Twelve Days of Christmas (song)](https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song))
+- [Musopen: Silent Night (public-domain composition)](https://musopen.org/music/31009-silent-night/)
+- [Library of Congress: The One Horse Open Sleigh (1857)](https://www.loc.gov/item/2023812429/)
 
 ## Day 11 - Riddle Me This
 

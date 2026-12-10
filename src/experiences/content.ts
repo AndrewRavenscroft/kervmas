@@ -210,12 +210,12 @@ export const experiences: Experience[] = [
     tagline: 'Drop the needle on festive music history.',
     emoji: '🎶',
     background: night('#2d1052', '#0d0a24'),
-    sources: [W('Silent_Night'), W('Jingle_Bells'), W('White_Christmas_(song)'), W('Do_They_Know_It%27s_Christmas%3F'), W('All_I_Want_for_Christmas_Is_You'), W('The_Twelve_Days_of_Christmas_(song)')],
+    sources: [W('Silent_Night'), W('Jingle_Bells'), W('White_Christmas_(song)'), W('Do_They_Know_It%27s_Christmas%3F'), W('All_I_Want_for_Christmas_Is_You'), W('The_Twelve_Days_of_Christmas_(song)'), { label: 'Musopen: Silent Night (public-domain composition)', url: 'https://musopen.org/music/31009-silent-night/' }, { label: 'Library of Congress: The One Horse Open Sleigh (1857)', url: 'https://www.loc.gov/item/2023812429/' }],
     data: {
       kind: 'music',
       tracks: [
-        { title: 'Silent Night', year: '1818', colour: '#c0392b', text: 'Words by Joseph Mohr and music by Franz Gruber, first performed on Christmas Eve 1818 in Oberndorf, Austria.' },
-        { title: 'Jingle Bells', year: '1857', colour: '#2e7d32', text: 'James Lord Pierpont published it in 1857. In 1965 Gemini 6 astronauts played it in space, a famous ‘first’.' },
+        { title: 'Silent Night', year: '1818', colour: '#c0392b', melody: 'silentNight', text: 'Words by Joseph Mohr and music by Franz Gruber, first performed on Christmas Eve 1818 in Oberndorf, Austria.' },
+        { title: 'Jingle Bells', year: '1857', colour: '#2e7d32', melody: 'jingleBells', text: 'James Lord Pierpont published it in 1857. In 1965 Gemini 6 astronauts played it in space, a famous ‘first’.' },
         { title: 'White Christmas', year: '1942', colour: '#1565c0', text: 'Irving Berlin’s song, sung by Bing Crosby, is one of the best-selling singles of all time.' },
         { title: 'Do They Know It’s Christmas?', year: '1984', colour: '#f9a825', text: 'Band Aid’s charity single, written by Bob Geldof and Midge Ure, was recorded in November 1984.' },
         { title: 'All I Want for Christmas Is You', year: '1994', colour: '#ad1457', text: 'Mariah Carey and Walter Afanasieff wrote it in 1994, and it returns to the charts every December.' },

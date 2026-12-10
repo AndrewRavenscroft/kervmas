@@ -53,6 +53,8 @@ Facts were written from general knowledge and linked to sources listed in [`docs
 
 Keyboard-operable doors and games, labelled dialogs with Esc and focus trap, visible focus, drag alternatives, and `prefers-reduced-motion` support (static snow, instant doors, no bursts). Progress is saved only in `localStorage` (`kervmas:<year>:progress`).
 
+Day 10 includes original synthesised instrumental versions of the public-domain compositions “Silent Night” and “Jingle Bells”. The other records currently contain facts only.
+
 ## Microsoft Teams
 
 `src/lib/teams.ts` initialises the Teams JS SDK only when hosted inside Teams (the site works fine without it) and follows Teams light/dark/high-contrast themes.
