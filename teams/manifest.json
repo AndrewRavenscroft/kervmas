@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "{{APP_ID}}",
+  "developer": {
+    "name": "Kerv",
+    "websiteUrl": "https://{{HOSTNAME}}",
+    "privacyUrl": "https://{{HOSTNAME}}/privacy.html",
+    "termsOfUseUrl": "https://{{HOSTNAME}}/terms.html"
+  },
+  "name": { "short": "Kervmas", "full": "Kervmas - 25 Days of Christmas Magic" },
+  "description": {
+    "short": "A festive advent calendar with a little Christmas magic every day.",
+    "full": "Open a new door each day in December for interactive Christmas surprises: crackers, trees, snowflakes, trivia, traditions from around the world and more. No sign-in, no scores, just festive fun."
+  },
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#99112B",
+  "staticTabs": [
+    { "entityId": "kervmas-home", "name": "Kervmas", "contentUrl": "https://{{HOSTNAME}}/", "websiteUrl": "https://{{HOSTNAME}}/", "scopes": ["personal"] }
+  ],
+  "configurableTabs": [
+    { "configurationUrl": "https://{{HOSTNAME}}/configure.html", "canUpdateConfiguration": false, "scopes": ["team", "groupChat"] }
+  ],
+  "permissions": ["identity"],
+  "validDomains": ["{{HOSTNAME}}"]
+}
